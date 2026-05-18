@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Roadmap — Learn With Purpose</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0c0f;
+    --surface: #13151a;
+    --surface2: #1c1f27;
+    --border: #2a2d38;
+    --accent: #f5a623;
+    --accent2: #4fc3f7;
+    --accent3: #a8e063;
+    --text: #e8eaf0;
+    --muted: #7a7f94;
+    --danger: #ff6b6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,166,35,0.08) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 580px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .scroll-cue {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    display: flex; align-items: center; gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .scroll-cue::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--border);
+  }
+
+  /* ── SECTION ── */
+  section { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  /* ── INTRO / ROLES EXPLANATION ── */
+  #intro {
+    padding: 100px 0 80px;
+    border-top: 1px solid var(--border);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  @media(max-width: 768px) {
+    .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .intro-text p {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+  }
+
+  .intro-text strong { color: var(--text); font-weight: 500; }
+
+  .role-cards-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .role-mini {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .role-mini:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .role-mini-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .role-mini h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+    color: var(--text);
+  }
+
+  .role-mini p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .role-mini .sql-example {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    margin-top: 6px;
+    background: rgba(79,195,247,0.06);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* ── BIG INSIGHT BOX ── */
+  .insight-box {
+    margin: 60px 0 0;
+    background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(79,195,247,0.06));
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 16px;
+    padding: 36px 40px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .insight-icon { font-size: 2rem; flex-shrink: 0; }
+
+  .insight-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+
+  .insight-box p { color: var(--muted); font-size: 0.95rem; }
+  .insight-box strong { color: var(--text); }
+
+  /* ── ROLE SELECTOR ── */
+  #roles {
+    padding: 80px 0 60px;
+    border-top: 1px solid var(--border);
+  }
+
+  .roles-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .role-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .role-card:hover::before, .role-card.active::before { opacity: 1; }
+
+  .role-card.analyst::before { background: radial-gradient(circle at top left, rgba(168,224,99,0.1), transparent 60%); }
+  .role-card.engineer::before { background: radial-gradient(circle at top left, rgba(79,195,247,0.1), transparent 60%); }
+  .role-card.scientist::before { background: radial-gradient(circle at top left, rgba(179,136,255,0.1), transparent 60%); }
+  .role-card.bi::before { background: radial-gradient(circle at top left, rgba(255,171,64,0.1), transparent 60%); }
+  .role-card.dba::before { background: radial-gradient(circle at top left, rgba(255,107,107,0.1), transparent 60%); }
+  .role-card.developer::before { background: radial-gradient(circle at top left, rgba(245,166,35,0.1), transparent 60%); }
+  .role-card.architect::before { background: radial-gradient(circle at top left, rgba(100,221,176,0.1), transparent 60%); }
+  .role-card.enthusiast::before { background: radial-gradient(circle at top left, rgba(245,166,35,0.15), transparent 60%); }
+
+  .role-card:hover, .role-card.active {
+    border-color: var(--role-color, var(--accent));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .role-card.active {
+    background: var(--surface2);
+  }
+
+  .role-icon { font-size: 2rem; margin-bottom: 14px; }
+
+  .role-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .role-card p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .role-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-top: 12px;
+    display: inline-block;
+    border: 1px solid currentColor;
+  }
+
+  /* enthusiasm card special */
+  .role-card.enthusiast {
+    border-style: dashed;
+    border-color: var(--accent);
+  }
+
+  /* ── ROADMAP DISPLAY ── */
+  #roadmap {
+    padding: 60px 0 100px;
+    display: none;
+  }
+
+  #roadmap.visible { display: block; }
+
+  .roadmap-header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .roadmap-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .roadmap-role-badge span { font-size: 1.2rem; }
+
+  .roadmap-intro {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  /* Timeline — single column, left-aligned */
+  .timeline {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+  }
+
+  .stage {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .stage:nth-child(1) { animation-delay: 0.05s; }
+  .stage:nth-child(2) { animation-delay: 0.15s; }
+  .stage:nth-child(3) { animation-delay: 0.25s; }
+  .stage:nth-child(4) { animation-delay: 0.35s; }
+  .stage:nth-child(5) { animation-delay: 0.45s; }
+  .stage:nth-child(6) { animation-delay: 0.55s; }
+  .stage:nth-child(7) { animation-delay: 0.65s; }
+  .stage:nth-child(8) { animation-delay: 0.75s; }
+
+  .stage-node {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .node-dot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    flex: 1;
+    min-width: 0;
+    transition: border-color 0.2s;
+  }
+
+  .stage-card:hover { border-color: var(--accent); }
+
+  .stage-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+
+  .stage-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .stage-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stage-card ul li {
+    font-size: 0.83rem;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .stage-card ul li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  .stage-tip {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(245,166,35,0.05);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .stage-tip strong { color: var(--accent); font-style: normal; }
+
+  /* Duration badge */
+  .duration-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 3px 9px;
+    background: rgba(245,166,35,0.1);
+    color: var(--accent);
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 12px;
+  }
+
+  /* ── PROJECT SECTION ── */
+  .projects-section {
+    max-width: 820px;
+    margin: 60px auto 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 40px;
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: 0.7s;
+    opacity: 0;
+  }
+
+  .projects-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .projects-section > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+  }
+
+  .project-card .proj-icon { font-size: 1.4rem; margin-bottom: 8px; }
+
+  .project-card h4 {
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .project-card p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BACK BUTTON ── */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    background: none; border: none;
+    padding: 0;
+    margin-bottom: 40px;
+    transition: color 0.2s;
+    letter-spacing: 0.1em;
+  }
+
+  .back-btn:hover { color: var(--accent); }
+
+  /* ── HIGHLIGHT TEXT ── */
+  .highlight { color: var(--accent); }
+  .highlight2 { color: var(--accent2); }
+  .highlight3 { color: var(--accent3); }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Dig Data × SQL Learning</div>
+  <h1>SQL is not<br>one size <em>fits all</em></h1>
+  <p class="hero-sub">The same language powers eight completely different careers. Before you learn SQL, know <em>why</em> you're learning it.</p>
+  <div class="scroll-cue">scroll to explore</div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="section-label">01 — The Big Picture</div>
+    <h2 class="section-title">Same language.<br>Very different jobs.</h2>
+
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p>Here's something nobody tells beginners: <strong>SQL is not one subject.</strong> It's a language used by completely different people for completely different purposes — like how English is spoken by doctors, lawyers, poets, and engineers, but they each use it differently.</p>
+        <p>A <strong>Data Analyst</strong> writes SQL to answer the question <em>"What happened last month?"</em> — pulling numbers, filtering data, making sense of it.</p>
+        <p>A <strong>Data Engineer</strong> writes SQL to move data from one system to another, build pipelines, and make sure the warehouse is clean and structured.</p>
+        <p>A <strong>Database Admin</strong> doesn't care what the data says. They care if the query runs in 200ms or 2 seconds. They're tuning indexes, managing permissions, watching server health.</p>
+        <p>So when someone tells you <em>"SQL is hard,"</em> the real question is: <strong>hard for what purpose?</strong> Because the SQL an analyst needs is actually very learnable. The SQL a DBA needs takes years. They are not the same journey.</p>
+      </div>
+
+      <div class="role-cards-mini">
+        <div class="role-mini">
+          <div class="role-mini-icon">📊</div>
+          <div>
+            <h4>Data Analyst</h4>
+            <p>Answers business questions using data. Heavy on SELECT, GROUP BY, aggregations.</p>
+            <div class="sql-example">SELECT region, SUM(sales) FROM orders GROUP BY region</div>
+          </div>
+        </div>
+        <div class="role-mini">
+          <div class="role-mini-icon">⚙️</div>
+          <div>
+            <h4>Data Engineer</h4>
+            <p>Builds pipelines & transforms raw data. Writes ETL logic, manages data flow.</p>
+            <div class="sql-example">INSERT INTO warehouse SELECT * FROM staging WHERE loaded = 0</div>
+          </div>
+        </div>
+        <div class="role-mini">
+          <div class="role-mini-icon">🛡️</div>
+          <div>
+            <h4>Database Admin</h4>
+            <p>Manages performance, security & availability. Thinks in indexes and query plans.</p>
+            <div class="sql-example">CREATE INDEX idx_date ON orders(order_date)</div>
+          </div>
+        </div>
+        <div class="role-mini">
+          <div class="role-mini-icon">📈</div>
+          <div>
+            <h4>BI Analyst</h4>
+            <p>Feeds dashboards in Power BI / Tableau. Writes queries that power visuals.</p>
+            <div class="sql-example">SELECT month, revenue FROM sales ORDER BY month</div>
+          </div>
+        </div>
+        <div class="role-mini">
+          <div class="role-mini-icon">🔬</div>
+          <div>
+            <h4>Data Scientist</h4>
+            <p>Extracts datasets for ML models. SQL is the data-fetch step before Python takes over.</p>
+            <div class="sql-example">SELECT * FROM users WHERE signup_date > '2023-01-01'</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-icon">💡</div>
+      <div>
+        <h3>So what should YOU learn?</h3>
+        <p>If you have a <strong>specific role in mind</strong> — learn what that role actually needs. No more, no less. You'll go from zero to job-ready faster, without drowning in concepts you won't use for years.</p>
+        <p style="margin-top:10px;">If you're a <strong>SQL Enthusiast</strong> — someone who wants to truly master the language, build side projects, or keep all doors open — learn everything. We have a full roadmap for you too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE SELECTOR -->
+<section id="roles">
+  <div class="container">
+    <div class="roles-header">
+      <div class="section-label">02 — Choose Your Path</div>
+      <h2 class="section-title">Who are you learning SQL <em>for?</em></h2>
+      <p style="color:var(--muted);margin-top:12px;">Pick your target role. We'll show you exactly what to learn — in what order.</p>
+    </div>
+
+    <div class="roles-grid">
+      <div class="role-card analyst" data-role="analyst" onclick="showRoadmap('analyst')" style="--role-color: #a8e063">
+        <div class="role-icon">📊</div>
+        <h3>Data Analyst</h3>
+        <p>Use SQL to answer business questions and generate insights from data.</p>
+        <div class="role-tag" style="color:#a8e063">Most popular</div>
+      </div>
+
+      <div class="role-card engineer" data-role="engineer" onclick="showRoadmap('engineer')" style="--role-color: #4fc3f7">
+        <div class="role-icon">⚙️</div>
+        <h3>Data Engineer</h3>
+        <p>Build data pipelines, ETL workflows and manage data warehouses.</p>
+        <div class="role-tag" style="color:#4fc3f7">High demand</div>
+      </div>
+
+      <div class="role-card scientist" data-role="scientist" onclick="showRoadmap('scientist')" style="--role-color: #b388ff">
+        <div class="role-icon">🔬</div>
+        <h3>Data Scientist</h3>
+        <p>Extract and prepare data before modeling in Python or R.</p>
+        <div class="role-tag" style="color:#b388ff">SQL + Python</div>
+      </div>
+
+      <div class="role-card bi" data-role="bi" onclick="showRoadmap('bi')" style="--role-color: #ffab40">
+        <div class="role-icon">📈</div>
+        <h3>BI Analyst</h3>
+        <p>Power dashboards in Tableau, Power BI using clean SQL queries.</p>
+        <div class="role-tag" style="color:#ffab40">Visual-first</div>
+      </div>
+
+      <div class="role-card dba" data-role="dba" onclick="showRoadmap('dba')" style="--role-color: #ff6b6b">
+        <div class="role-icon">🛡️</div>
+        <h3>Database Admin</h3>
+        <p>Own database performance, security, backups and user management.</p>
+        <div class="role-tag" style="color:#ff6b6b">Deep technical</div>
+      </div>
+
+      <div class="role-card developer" data-role="developer" onclick="showRoadmap('developer')" style="--role-color: #f5a623">
+        <div class="role-icon">💻</div>
+        <h3>SQL Developer</h3>
+        <p>Write stored procedures, functions and complex business logic in SQL.</p>
+        <div class="role-tag" style="color:#f5a623">Logic-heavy</div>
+      </div>
+
+      <div class="role-card architect" data-role="architect" onclick="showRoadmap('architect')" style="--role-color: #64ddb0">
+        <div class="role-icon">🏛️</div>
+        <h3>DB Architect</h3>
+        <p>Design schemas, model data structures and plan database systems.</p>
+        <div class="role-tag" style="color:#64ddb0">Design-first</div>
+      </div>
+
+      <div class="role-card enthusiast" data-role="enthusiast" onclick="showRoadmap('enthusiast')" style="--role-color: #f5a623">
+        <div class="role-icon">🔥</div>
+        <h3>SQL Enthusiast</h3>
+        <p>Want to master everything? No specific role — just SQL at full depth.</p>
+        <div class="role-tag" style="color:#f5a623">Full roadmap</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <button class="back-btn" onclick="hideRoadmap()">← Change role</button>
+    <div class="roadmap-header" id="roadmap-header"></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="projects-section" id="projects-section"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with ❤️ by <span>Dig Data</span> · @digdata_by_abid · Learn SQL with purpose, not pressure.</p>
+</footer>
+
+<script>
+const roadmaps = {
+  analyst: {
+    icon: '📊',
+    title: 'Data Analyst',
+    color: '#a8e063',
+    intro: "As a Data Analyst, SQL is your primary weapon. You'll use it every single day to pull reports, filter data, group numbers, and answer business questions. The good news? You don't need to learn everything — just the right things, deeply.",
+    stages: [
+      {
+        title: 'Understand Databases First',
+        items: ['What is a database?', 'Tables, rows, columns — the mental model', 'Relational vs non-relational (brief intro)', 'What is a primary key and foreign key?', 'Install MySQL or use an online sandbox'],
+        tip: 'Think of a database like Excel — but smarter, faster, and shared by thousands of users simultaneously.',
+        duration: '1–2 days'
+      },
+      {
+        title: 'Your First SQL Queries',
+        items: ['SELECT, FROM, WHERE basics', 'Filtering with AND, OR, NOT', 'Sorting with ORDER BY', 'Limiting results with LIMIT / TOP', 'Handling NULLs with IS NULL / IS NOT NULL'],
+        tip: 'Write real queries on a sample dataset from Day 1. Don\'t just read — type it out.',
+        duration: '3–5 days'
+      },
+      {
+        title: 'Aggregations — the Heart of Analysis',
+        items: ['COUNT, SUM, AVG, MIN, MAX', 'GROUP BY — the most used clause in analytics', 'HAVING vs WHERE (this trips everyone up)', 'DISTINCT — removing duplicates', 'Aliasing columns with AS'],
+        tip: 'GROUP BY is the reason SQL exists for analysts. Master this before moving on.',
+        duration: '5–7 days'
+      },
+      {
+        title: 'JOINs — Connecting Tables',
+        items: ['INNER JOIN — only matching rows', 'LEFT JOIN — keep all left rows', 'RIGHT JOIN — keep all right rows', 'Understanding JOIN on foreign keys', 'Joining 3 tables together'],
+        tip: 'Draw the tables on paper before writing JOINs. Visual first, code second.',
+        duration: '1 week'
+      },
+      {
+        title: 'Intermediate Skills',
+        items: ['Subqueries — query inside a query', 'CASE WHEN for conditional logic', 'String functions: CONCAT, TRIM, UPPER, LOWER', 'Date functions: DATEPART, DATEDIFF, FORMAT', 'UNION vs UNION ALL'],
+        tip: 'CASE WHEN is basically an IF statement in SQL. It\'s used in almost every real-world report.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'Window Functions — Advanced Analytics',
+        items: ['ROW_NUMBER, RANK, DENSE_RANK', 'PARTITION BY + ORDER BY', 'LAG and LEAD for period-over-period comparison', 'Running totals with SUM() OVER()', 'Cumulative percentages'],
+        tip: 'This is where analysts separate from beginners. Window functions let you compute things no GROUP BY can do.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'Real-World Practice',
+        items: ['Work with Kaggle or real company datasets', 'Practice on LeetCode SQL (Easy → Medium)', 'Build a portfolio project with meaningful insights', 'Learn to write readable, commented SQL', 'Connect SQL to Excel or Power BI'],
+        tip: 'Your resume needs proof. One good SQL project with actual insights beats 10 certifications.',
+        duration: 'Ongoing'
+      }
+    ],
+    projects: [
+      { icon: '🛒', title: 'E-Commerce Sales Analysis', desc: 'Monthly revenue, top products, customer segments using GROUP BY and JOINs.' },
+      { icon: '🏦', title: 'Bank Transaction Report', desc: 'Flagging unusual activity, trends by account type, monthly summaries.' },
+      { icon: '🎓', title: 'Student Performance Dashboard', desc: 'Subject averages, top performers, attendance correlation.' },
+      { icon: '📦', title: 'Inventory Tracker', desc: 'Low stock alerts, supplier comparison, category analysis.' }
+    ]
+  },
+
+  engineer: {
+    icon: '⚙️',
+    title: 'Data Engineer',
+    color: '#4fc3f7',
+    intro: "As a Data Engineer, SQL is your transformation engine. You're not just querying — you're moving data, cleaning it, reshaping it, and loading it into warehouses. Your SQL needs to be efficient, scalable, and production-grade.",
+    stages: [
+      {
+        title: 'SQL Fundamentals (Fast)',
+        items: ['SELECT, WHERE, GROUP BY, JOINs', 'Data types: INT, VARCHAR, DATE, BOOLEAN, JSON', 'NULLs and how they behave in logic', 'Basic aggregations and subqueries'],
+        tip: 'You need foundations, but move fast. Engineering is more about what you do with the data than just reading it.',
+        duration: '1 week'
+      },
+      {
+        title: 'DDL — Building Structures',
+        items: ['CREATE TABLE, ALTER TABLE, DROP TABLE', 'Constraints: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL', 'Indexes — why they exist and when to create them', 'Schema design basics', 'Temporary tables and CTEs'],
+        tip: 'Engineers create tables. Analysts query them. This is where your role begins to diverge.',
+        duration: '1 week'
+      },
+      {
+        title: 'Data Transformation (ETL Logic)',
+        items: ['INSERT INTO ... SELECT patterns', 'UPDATE and DELETE with WHERE conditions', 'MERGE / UPSERT — insert or update in one command', 'Handling duplicates in staging tables', 'CTEs for readable transformation chains'],
+        tip: 'ETL in SQL means: extract from source → transform with SQL logic → load into destination. You\'ll write this daily.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'Performance & Optimization',
+        items: ['Query execution plans (EXPLAIN / EXPLAIN ANALYZE)', 'Index types: B-tree, Hash, Composite', 'Partitioning large tables', 'Avoiding full table scans', 'Query rewriting for speed'],
+        tip: 'Slow queries at scale cost real money. Engineers are judged by pipeline speed and reliability.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Advanced SQL for Engineering',
+        items: ['Window functions for data ranking and deduplication', 'Recursive CTEs for hierarchical data', 'JSON handling in SQL (PostgreSQL / BigQuery)', 'Pivoting and unpivoting data', 'LATERAL JOINs and CROSS APPLY'],
+        tip: 'Recursive CTEs are gold when dealing with org hierarchies, bill-of-materials, or graph-like structures.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Cloud SQL & Warehouse-Specific SQL',
+        items: ['BigQuery SQL dialect', 'Snowflake SQL features', 'dbt basics — SQL as a transformation framework', 'Incremental loading patterns', 'Scheduled SQL jobs and automation'],
+        tip: 'Modern data engineering is cloud-first. BigQuery and Snowflake are the most common in job descriptions.',
+        duration: '2–3 weeks'
+      },
+      {
+        title: 'Production Projects',
+        items: ['Build an end-to-end ETL pipeline', 'Data quality checks in SQL', 'Build a slowly changing dimension (SCD Type 2)', 'Orchestrate with Airflow + SQL', 'Document your data model'],
+        tip: 'A working pipeline you can demo is worth more than any certification for a DE role.',
+        duration: 'Ongoing'
+      }
+    ],
+    projects: [
+      { icon: '🔄', title: 'ETL Pipeline (CSV → Warehouse)', desc: 'Load raw CSVs, clean and transform with SQL, load into a structured warehouse schema.' },
+      { icon: '📊', title: 'Slowly Changing Dimension', desc: 'Track changes in customer or product data over time using SCD Type 2 patterns.' },
+      { icon: '✅', title: 'Data Quality Framework', desc: 'Write SQL tests to catch NULLs, duplicates, and out-of-range values automatically.' },
+      { icon: '🏗️', title: 'Star Schema Build', desc: 'Design and populate fact + dimension tables from raw transactional data.' }
+    ]
+  },
+
+  scientist: {
+    icon: '🔬',
+    title: 'Data Scientist',
+    color: '#b388ff',
+    intro: "As a Data Scientist, SQL is a means to an end — it gets you to your data fast so Python or R can do the heavy lifting. You need SQL to be fluent, not expert-level. Focus on clean, efficient data extraction and feature creation.",
+    stages: [
+      {
+        title: 'Core SQL (Non-Negotiable)',
+        items: ['SELECT, WHERE, GROUP BY, ORDER BY', 'INNER, LEFT, RIGHT JOINs', 'COUNT, SUM, AVG, MIN, MAX', 'DISTINCT and handling NULLs', 'Subqueries'],
+        tip: 'These 5 areas cover 80% of what a Data Scientist actually writes in SQL. Go deep here first.',
+        duration: '1 week'
+      },
+      {
+        title: 'Data Cleaning in SQL',
+        items: ['COALESCE to handle NULLs', 'CASE WHEN for recoding variables', 'TRIM, REPLACE, CAST for data type fixes', 'Removing duplicates with ROW_NUMBER()', 'Date parsing and standardization'],
+        tip: 'Messy data is everywhere. Cleaning it in SQL before loading into Python saves hours of pandas frustration.',
+        duration: '1 week'
+      },
+      {
+        title: 'Feature Engineering with SQL',
+        items: ['Deriving new columns with expressions', 'Date differences as feature (age, tenure, recency)', 'Ratios and percentages (revenue per user)', 'Binning with CASE WHEN', 'Aggregating to create user-level features'],
+        tip: 'Feature engineering in SQL is faster and often more efficient than doing it in Python when data is in a warehouse.',
+        duration: '1 week'
+      },
+      {
+        title: 'Window Functions for Analysis',
+        items: ['ROW_NUMBER for deduplication', 'LAG/LEAD for time-based differences', 'Percentile ranking with NTILE()', 'Running totals and cumulative metrics', 'Session analysis with time gaps'],
+        tip: 'Window functions let you compute user-level patterns across time — critical for churn prediction, RFM analysis, etc.',
+        duration: '1 week'
+      },
+      {
+        title: 'SQL + Python Integration',
+        items: ['Connect to database with SQLAlchemy or psycopg2', 'Run SQL queries inside Jupyter notebooks', 'pd.read_sql() for direct DataFrame loading', 'Parameterized queries (avoid SQL injection)', 'BigQuery Python client'],
+        tip: 'The real skill: write SQL for extraction, Python for modeling. Know which tool to use where.',
+        duration: '3–5 days'
+      },
+      {
+        title: 'Analytical Patterns for Science',
+        items: ['Cohort analysis in SQL', 'Funnel analysis (step-by-step drop-off)', 'A/B test result queries', 'RFM segmentation (Recency, Frequency, Monetary)', 'Customer lifetime value queries'],
+        tip: 'These are the patterns that show up in data science interviews. Practice all of them on real datasets.',
+        duration: '2 weeks'
+      }
+    ],
+    projects: [
+      { icon: '📉', title: 'Churn Prediction Dataset', desc: 'Use SQL to build a user-level feature table from raw event logs for an ML model.' },
+      { icon: '🧪', title: 'A/B Test Analysis', desc: 'Pull experiment results from SQL and calculate statistical significance.' },
+      { icon: '👥', title: 'Customer Cohort Analysis', desc: 'Retention rates by signup cohort using window functions and GROUP BY.' },
+      { icon: '💎', title: 'RFM Segmentation', desc: 'Score customers by Recency, Frequency, Monetary value entirely in SQL.' }
+    ]
+  },
+
+  bi: {
+    icon: '📈',
+    title: 'BI Analyst',
+    color: '#ffab40',
+    intro: "As a BI Analyst, SQL feeds your dashboards. You'll connect Power BI or Tableau to databases and write queries that transform raw data into clean, ready-to-visualize datasets. Your SQL needs to be efficient, readable, and dashboard-friendly.",
+    stages: [
+      {
+        title: 'SQL Fundamentals',
+        items: ['SELECT, WHERE, ORDER BY, LIMIT', 'GROUP BY and aggregate functions', 'Filtering with AND, OR, BETWEEN, IN, LIKE', 'Aliases with AS', 'Working with dates'],
+        tip: 'BI SQL is the same as analyst SQL in the beginning. Build this foundation solidly.',
+        duration: '1 week'
+      },
+      {
+        title: 'JOINs for Combining Data',
+        items: ['INNER JOIN — only matching records', 'LEFT JOIN — include all from left table', 'Joining on multiple conditions', 'Joining more than 2 tables', 'Avoiding duplicate rows in JOINs'],
+        tip: 'Most BI reports pull from 3–5 tables. Mastering JOINs is non-negotiable.',
+        duration: '5–7 days'
+      },
+      {
+        title: 'Calculations & Metrics',
+        items: ['Custom metrics with expressions (profit = revenue - cost)', 'CASE WHEN for category labels', 'Percentage calculations (contribution, growth)', 'ROUND, FLOOR, CEILING for clean numbers', 'NULL handling in calculations'],
+        tip: 'BI tools like Power BI have their own calculation layer (DAX), but the cleaner your SQL, the simpler your DAX.',
+        duration: '1 week'
+      },
+      {
+        title: 'CTEs — Writing Readable SQL',
+        items: ['What is a CTE (WITH clause)?', 'Chaining multiple CTEs', 'Replacing messy subqueries with CTEs', 'Naming CTEs clearly for colleagues', 'When to use CTE vs subquery vs view'],
+        tip: 'BI queries are often read by multiple people. Readable SQL that tells a story is a real skill.',
+        duration: '5 days'
+      },
+      {
+        title: 'Views & Stored Queries',
+        items: ['Creating SQL Views for dashboard connections', 'When to use views vs direct queries', 'Materialized views for performance', 'Connecting Power BI / Tableau to SQL views', 'Updating views when logic changes'],
+        tip: 'In most BI setups, you write the SQL view once and Tableau/Power BI refreshes it on a schedule.',
+        duration: '1 week'
+      },
+      {
+        title: 'Dashboard-Specific Patterns',
+        items: ['Time intelligence: MTD, QTD, YTD in SQL', 'Period-over-period comparison (vs last month)', 'Ranking with RANK() for Top-N reports', 'Parameterized queries for dynamic dashboards', 'Optimizing queries that run 10x a day'],
+        tip: 'MTD and period-over-period are in every business dashboard. Learn to write them in SQL and you\'ll always have work.',
+        duration: '1–2 weeks'
+      }
+    ],
+    projects: [
+      { icon: '💰', title: 'Sales KPI Dashboard Dataset', desc: 'Write SQL to power a monthly revenue dashboard: totals, growth %, top regions.' },
+      { icon: '📅', title: 'MTD / QTD / YTD Report', desc: 'Build time intelligence queries that a Power BI dashboard can refresh daily.' },
+      { icon: '🏆', title: 'Top-N Products Report', desc: 'Rank products by revenue, filter to top 10, compare to last month.' },
+      { icon: '🔗', title: 'Multi-Source Data View', desc: 'Join 4 tables, create a clean view, connect to Tableau for a real dashboard.' }
+    ]
+  },
+
+  dba: {
+    icon: '🛡️',
+    title: 'Database Admin',
+    color: '#ff6b6b',
+    intro: "As a DBA, SQL is your control panel. You're not querying data to answer business questions — you're managing the engine that everyone else's queries run on. Your SQL is about performance, security, structure, and reliability.",
+    stages: [
+      {
+        title: 'SQL Fundamentals + DDL',
+        items: ['SELECT, INSERT, UPDATE, DELETE mastery', 'CREATE TABLE, ALTER TABLE, DROP', 'All constraint types: PK, FK, UNIQUE, CHECK, DEFAULT', 'Data types deeply: storage sizes and precision', 'Schemas and database objects'],
+        tip: 'DBAs need to know DDL (structure-building SQL) as deeply as DML (data-querying SQL). Most roles focus only on DML.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'Indexes & Query Performance',
+        items: ['What indexes are and how B-tree works', 'Clustered vs non-clustered index', 'Composite indexes and column order matters', 'When indexes hurt (insert/update overhead)', 'Covering indexes'],
+        tip: 'Indexes are the single most impactful performance tool a DBA controls. Every DBA interview will test this.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Query Execution Plans',
+        items: ['Reading EXPLAIN / EXPLAIN ANALYZE output', 'Table scans vs index seeks', 'Nested loop vs hash join vs merge join', 'Statistics and how they affect planning', 'Identifying slow queries in logs'],
+        tip: 'The execution plan tells you exactly why a query is slow. Most DBAs become invaluable just by mastering this skill.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'User Management & Security',
+        items: ['Creating and managing users/roles', 'GRANT and REVOKE permissions', 'Row-level security', 'Auditing and logging access', 'Principle of least privilege'],
+        tip: 'Security is a core DBA responsibility. A breach traced back to poor permissions is a career-ending event.',
+        duration: '1 week'
+      },
+      {
+        title: 'Backup, Recovery & Availability',
+        items: ['Full, differential and transaction log backups', 'Point-in-time recovery', 'High availability: replication, clustering', 'Failover and disaster recovery planning', 'Backup testing (often neglected!)'],
+        tip: 'Backups that aren\'t tested aren\'t backups. This mindset is what separates good DBAs from great ones.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Advanced DBA Topics',
+        items: ['Partitioning large tables', 'Sharding concepts', 'Database monitoring tools (Redgate, SolarWinds)', 'Stored procedures for automation', 'Capacity planning and storage management'],
+        tip: 'At senior level, DBAs are architects of reliability. Think proactively, not just reactively.',
+        duration: '3–4 weeks'
+      }
+    ],
+    projects: [
+      { icon: '⚡', title: 'Query Optimization Lab', desc: 'Take 5 slow queries, read execution plans, add indexes, measure improvement.' },
+      { icon: '🔐', title: 'Security Audit Setup', desc: 'Configure role-based access, audit trail logging, and test REVOKE scenarios.' },
+      { icon: '💾', title: 'Backup & Recovery Drill', desc: 'Set up automated backups, simulate failure, test restore to exact point in time.' },
+      { icon: '📊', title: 'Performance Dashboard', desc: 'Track query duration, index usage, and lock waits over a week on a test server.' }
+    ]
+  },
+
+  developer: {
+    icon: '💻',
+    title: 'SQL Developer',
+    color: '#f5a623',
+    intro: "As a SQL Developer, you write the business logic that lives inside the database — stored procedures, functions, triggers, and complex queries that applications depend on. You need to think programmatically within SQL.",
+    stages: [
+      {
+        title: 'Full SQL DML Mastery',
+        items: ['SELECT with all clauses, subqueries, window functions', 'INSERT, UPDATE, DELETE, MERGE', 'Set operations: UNION, INTERSECT, EXCEPT', 'Advanced JOINs including CROSS and SELF JOIN', 'Recursive CTEs for hierarchical queries'],
+        tip: 'You need every SELECT trick in the book. SQL Developers write queries that others call — correctness and efficiency both matter.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Stored Procedures',
+        items: ['Creating and executing stored procedures', 'Input and output parameters', 'Control flow: IF/ELSE, WHILE, loops', 'Error handling with TRY/CATCH', 'Calling procedures from applications'],
+        tip: 'Stored procedures are the bread and butter of SQL development. Learn to write them cleanly with proper error handling.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'User-Defined Functions',
+        items: ['Scalar functions (return one value)', 'Table-valued functions (return a result set)', 'When to use functions vs procedures', 'Performance implications of functions in WHERE clause', 'Inline vs multi-statement TVFs'],
+        tip: 'Functions are reusable logic blocks. But use them wisely — functions in WHERE clauses can kill query performance.',
+        duration: '1 week'
+      },
+      {
+        title: 'Triggers',
+        items: ['AFTER INSERT, UPDATE, DELETE triggers', 'INSTEAD OF triggers for views', 'Using triggers for audit logging', 'Trigger pitfalls: performance and hidden logic', 'Avoiding cascading trigger nightmares'],
+        tip: 'Triggers are powerful but dangerous. Document every trigger you create — the next developer will thank you.',
+        duration: '1 week'
+      },
+      {
+        title: 'Transactions & Concurrency',
+        items: ['BEGIN, COMMIT, ROLLBACK', 'ACID properties and why they matter', 'Isolation levels: READ UNCOMMITTED to SERIALIZABLE', 'Deadlocks — what they are and how to avoid them', 'Locking hints: NOLOCK, UPDLOCK'],
+        tip: 'Real applications run concurrent users. If you don\'t understand transactions, you\'ll create data corruption bugs.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Views & Security',
+        items: ['Creating and managing views', 'Updatable views', 'Schema binding for views', 'Using views to abstract data access', 'EXECUTE AS for security context'],
+        tip: 'Views are the API between your database and application. Design them to be stable even as underlying tables change.',
+        duration: '1 week'
+      }
+    ],
+    projects: [
+      { icon: '🏪', title: 'Order Management System', desc: 'Procedures for placing orders, checking inventory, updating stock. With full error handling.' },
+      { icon: '📋', title: 'Audit Log Trigger System', desc: 'Triggers that track every INSERT/UPDATE/DELETE on sensitive tables to an audit table.' },
+      { icon: '💳', title: 'Bank Transfer Procedure', desc: 'Debit one account, credit another — inside a single atomic transaction with rollback.' },
+      { icon: '🔧', title: 'Reusable Function Library', desc: 'A set of scalar and table-valued functions used across multiple stored procedures.' }
+    ]
+  },
+
+  architect: {
+    icon: '🏛️',
+    title: 'Database Architect',
+    color: '#64ddb0',
+    intro: "As a Database Architect, SQL is just one layer of your work. You're designing the structure — how data is modeled, how tables relate, how the system scales. Your decisions affect every query that every role will ever write.",
+    stages: [
+      {
+        title: 'Data Modeling Fundamentals',
+        items: ['Entity-Relationship (ER) diagrams', 'Entities, attributes, and relationships', 'One-to-one, one-to-many, many-to-many', 'Identifying strong vs weak entities', 'Conceptual → Logical → Physical models'],
+        tip: 'Architecture starts on paper, not in SQL. Draw the model first, always.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'Normalization',
+        items: ['First Normal Form (1NF) — no repeating groups', 'Second Normal Form (2NF) — no partial dependency', 'Third Normal Form (3NF) — no transitive dependency', 'BCNF and when to stop normalizing', 'Denormalization: when to break the rules intentionally'],
+        tip: 'Normalization eliminates redundancy. Denormalization trades redundancy for speed. Knowing when to do each is architecture.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'DDL & Constraints Mastery',
+        items: ['Table creation with all constraint types', 'CASCADE rules for FK relationships', 'Computed columns and column defaults', 'Schema organization and naming conventions', 'Database documentation practices'],
+        tip: 'Good naming conventions and clear FK relationships are gifts to every developer who works with your design.',
+        duration: '1 week'
+      },
+      {
+        title: 'OLTP vs OLAP Design',
+        items: ['OLTP: transactional, normalized, low latency', 'OLAP: analytical, denormalized, query-optimized', 'Star schema — fact table + dimension tables', 'Snowflake schema — normalized dimensions', 'Data vault modeling for flexibility'],
+        tip: 'Most companies need both OLTP (operations) and OLAP (reporting). Architects design both and know why they\'re different.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Scalability & Advanced Design',
+        items: ['Partitioning strategies (range, list, hash)', 'Sharding concepts and horizontal scaling', 'Archiving strategies for growing tables', 'Multi-tenant database design patterns', 'Time-series data modeling'],
+        tip: 'Design for 10x your current data volume. What works for 1M rows may not work for 1B.',
+        duration: '2–3 weeks'
+      },
+      {
+        title: 'Architecture Decision Records',
+        items: ['Choosing between database engines (MySQL vs Postgres vs SQL Server)', 'When to use NoSQL alongside relational', 'Cloud database selection (RDS, Cloud SQL, Azure SQL)', 'Migration strategy and versioning', 'Documenting decisions for future teams'],
+        tip: 'Document why you made design decisions, not just what they were. Future architects will inherit your choices.',
+        duration: '2 weeks'
+      }
+    ],
+    projects: [
+      { icon: '🏥', title: 'Hospital DB Design', desc: 'Model patients, doctors, appointments, records — normalized to 3NF with full ER diagram.' },
+      { icon: '⭐', title: 'Data Warehouse Star Schema', desc: 'Design fact and dimension tables for an e-commerce analytics warehouse.' },
+      { icon: '🏢', title: 'Multi-Tenant SaaS Schema', desc: 'Design a schema that isolates data per client without duplicating the entire database.' },
+      { icon: '📜', title: 'Migration Strategy Doc', desc: 'Plan and document migrating a legacy flat schema to a properly normalized structure.' }
+    ]
+  },
+
+  enthusiast: {
+    icon: '🔥',
+    title: 'SQL Enthusiast',
+    color: '#f5a623',
+    intro: "You're not chasing one role — you want to truly master SQL. This roadmap covers everything: from basics to advanced internals. It's a longer journey, but you'll come out understanding SQL at a depth most professionals never reach.",
+    stages: [
+      {
+        title: 'Foundation: SQL Basics',
+        items: ['SELECT, WHERE, ORDER BY, LIMIT', 'All data types and when to use each', 'NULLs and three-valued logic', 'Basic aggregations: COUNT, SUM, AVG, MIN, MAX', 'GROUP BY and HAVING'],
+        tip: 'Don\'t rush this. Every advanced concept is built on these foundations. Understand them, don\'t just memorize them.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Querying Across Tables',
+        items: ['All JOIN types: INNER, LEFT, RIGHT, FULL, CROSS, SELF', 'Set operations: UNION, INTERSECT, EXCEPT', 'Subqueries: correlated and non-correlated', 'CTEs (WITH clause) for readable logic', 'EXISTS vs IN — when they differ'],
+        tip: 'JOINs are the most tested topic in SQL interviews. Write 50 join queries until they feel natural.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Data Modification & DDL',
+        items: ['INSERT, UPDATE, DELETE, MERGE/UPSERT', 'CREATE TABLE with all constraints', 'ALTER TABLE — adding, modifying, dropping', 'Transactions: BEGIN, COMMIT, ROLLBACK', 'Views and materialized views'],
+        tip: 'Reading data is one skill. Modifying and structuring it safely is another. Both matter at full mastery.',
+        duration: '1–2 weeks'
+      },
+      {
+        title: 'Advanced Querying',
+        items: ['Window functions: RANK, ROW_NUMBER, DENSE_RANK, NTILE', 'Analytical functions: LAG, LEAD, FIRST_VALUE, LAST_VALUE', 'Recursive CTEs for hierarchical data', 'PIVOT and UNPIVOT', 'GROUPING SETS, ROLLUP, CUBE'],
+        tip: 'Window functions are the mark of an advanced SQL user. They let you compute things that GROUP BY simply can\'t.',
+        duration: '2–3 weeks'
+      },
+      {
+        title: 'Database Design & Modeling',
+        items: ['Normalization: 1NF through BCNF', 'ER modeling: entities, relationships, cardinality', 'Star schema and snowflake schema for OLAP', 'Data vault modeling', 'Choosing the right primary key strategy'],
+        tip: 'Designing databases is a different muscle than querying them. Stretch both.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Performance & Internals',
+        items: ['How indexes actually work (B-tree internals)', 'Query execution plans: reading EXPLAIN output', 'Statistics and cardinality estimation', 'Join algorithms: nested loop, hash, merge', 'Query rewriting for performance'],
+        tip: 'Understanding how the database engine executes your query is what separates SQL writers from SQL engineers.',
+        duration: '3 weeks'
+      },
+      {
+        title: 'Stored Programs & Automation',
+        items: ['Stored procedures with control flow and error handling', 'Scalar and table-valued functions', 'Triggers: use cases and pitfalls', 'Scheduled jobs and automation', 'Dynamic SQL and EXECUTE'],
+        tip: 'Stored procedures are the programming layer of SQL. They make SQL Turing-complete in a database context.',
+        duration: '2 weeks'
+      },
+      {
+        title: 'Dialect Mastery & Real World',
+        items: ['MySQL vs PostgreSQL vs SQL Server differences', 'BigQuery and Snowflake SQL specifics', 'JSON querying in modern SQL', 'Full-text search in SQL', 'Real project: end-to-end database design + population + analysis'],
+        tip: 'Core SQL is the same. Dialects are accents. Know the core deeply, pick up dialects in a week.',
+        duration: 'Ongoing'
+      }
+    ],
+    projects: [
+      { icon: '🏗️', title: 'Full Database Build', desc: 'Design, normalize, populate, and query a complete database from scratch with 10+ tables.' },
+      { icon: '⚡', title: 'Query Optimization Challenge', desc: 'Take 10 poorly written queries and optimize them using indexes and rewrites.' },
+      { icon: '🌳', title: 'Hierarchical Data Explorer', desc: 'Model an org chart or file system and query it with recursive CTEs.' },
+      { icon: '📊', title: 'Analytics + Warehouse Design', desc: 'Build an OLTP schema, migrate to a star schema warehouse, write analytical queries on both.' }
+    ]
+  }
+};
+
+function showRoadmap(role) {
+  const data = roadmaps[role];
+  if (!data) return;
+
+  // Update active card
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`[data-role="${role}"]`).classList.add('active');
+
+  // Build header
+  document.getElementById('roadmap-header').innerHTML = `
+    <div class="roadmap-role-badge" style="border-color:${data.color}20;color:${data.color}">
+      <span>${data.icon}</span> ${data.title} Roadmap
+    </div>
+    <h2 class="section-title">Your SQL Journey as a<br><em style="color:${data.color}">${data.title}</em></h2>
+    <p class="roadmap-intro">${data.intro}</p>
+  `;
+
+  // Build timeline
+  const timeline = document.getElementById('timeline');
+  timeline.innerHTML = data.stages.map((stage, i) => {
+    return `
+      <div class="stage">
+        <div class="stage-node">
+          <div class="node-dot" style="border-color:${data.color};color:${data.color}">${i+1}</div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-number">STAGE ${String(i+1).padStart(2,'0')}</div>
+          <h3>${stage.title}</h3>
+          <ul>
+            ${stage.items.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+          ${stage.tip ? `<div class="stage-tip"><strong>Tip:</strong> ${stage.tip}</div>` : ''}
+          ${stage.duration ? `<div class="duration-badge">⏱ ${stage.duration}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Build projects
+  document.getElementById('projects-section').innerHTML = `
+    <h3>Practice Projects for ${data.title}s</h3>
+    <p>Theory is nothing without practice. Build these to prove your skills — to yourself and to employers.</p>
+    <div class="projects-grid">
+      ${data.projects.map(p => `
+        <div class="project-card">
+          <div class="proj-icon">${p.icon}</div>
+          <h4>${p.title}</h4>
+          <p>${p.desc}</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // Show roadmap section
+  const roadmapSection = document.getElementById('roadmap');
+  roadmapSection.classList.add('visible');
+
+  // Scroll to roadmap
+  setTimeout(() => {
+    roadmapSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function hideRoadmap() {
+  document.getElementById('roadmap').classList.remove('visible');
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('roles').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
